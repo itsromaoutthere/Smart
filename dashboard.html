@@ -1,0 +1,281 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>KishanVridhi | Smart Agriculture Dashboard</title>
+  <link rel="stylesheet" href="css/style.css" />
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<style>
+    /* ===== Dashboard Global Styles ===== */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: 'Poppins', sans-serif;
+}
+
+body {
+  background: #f5f7f5;
+  color: #222;
+  overflow-x: hidden;
+}
+
+/* ===== Navbar ===== */
+.navbar {
+  position: fixed;
+  top: 0;
+  width: 100%;
+  background: rgba(255, 255, 255, 0.85);
+  backdrop-filter: blur(10px);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 1rem 3rem;
+  box-shadow: 0 2px 10px rgba(0,0,0,0.08);
+  z-index: 1000;
+}
+
+.navbar .logo {
+  font-size: 1.6rem;
+  font-weight: 700;
+}
+.highlight {
+  color: #0a7c2f;
+}
+
+.navbar nav {
+  display: flex;
+  align-items: center;
+}
+
+.navbar nav a {
+  margin: 0 1rem;
+  text-decoration: none;
+  color: #222;
+  font-weight: 500;
+  transition: color 0.3s;
+}
+
+.navbar nav a:hover {
+  color: #0a7c2f;
+}
+
+.lang-toggle {
+  background: linear-gradient(135deg, #0a7c2f, #22b455);
+  color: white;
+  border: none;
+  border-radius: 25px;
+  padding: 0.5rem 1.2rem;
+  cursor: pointer;
+  font-weight: 600;
+  transition: transform 0.3s ease;
+}
+.lang-toggle:hover {
+  transform: scale(1.05);
+}
+
+</style>
+
+<body>
+    
+  <!-- Navbar -->
+  <header class="navbar">
+    <div class="logo"><span class="highlight">Kishan</span>Vridhi</div>
+    <nav>
+      <a href="index.html">Home</a>
+      <a href="#monitoring">Monitoring</a>
+      <a href="#weather">Weather</a>
+      <a href="assistant.html">Assistant</a>
+      <button id="langBtn" class="lang-toggle">हिन्दी</button>
+    </nav>
+  </header>
+
+  <!-- Dashboard Hero -->
+  <section class="dashboard-hero">
+    <div class="overlay"></div>
+    <div class="hero-content">
+      <h1>Welcome to Your Smart Farm Dashboard</h1>
+      <p>Track, analyze, and optimize your farm with AI-powered insights.</p>
+    </div>
+  </section>
+
+  <!-- Monitoring Section -->
+  <section id="monitoring" class="monitoring">
+    <h2>Drone & Sensor Monitoring</h2>
+    <div class="monitor-grid">
+      <div class="monitor-card">
+        <img src="images/drone-view.jpg" alt="Drone View">
+        <p>Live Drone Feed - Crop Health</p>
+      </div>
+      <div class="monitor-card">
+        <img src="images/sensor-data.jpg" alt="Sensor Data">
+        <p>Soil Moisture & Temperature Sensors</p>
+      </div>
+      <div class="monitor-card">
+        <img src="images/farm-map.jpg" alt="Farm Map">
+        <p>Farm Map Overview</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Analytics Section -->
+  <section id="analytics" class="analytics">
+    <h2>Farm Analytics Overview</h2>
+    <div class="analytics-cards">
+      <div class="card">
+        <h3>Soil Management</h3>
+        <canvas id="soilChart"></canvas>
+      </div>
+      <div class="card">
+        <h3>Water Usage</h3>
+        <canvas id="waterChart"></canvas>
+      </div>
+      <div class="card">
+        <h3>Plant Health & Pest Detection</h3>
+        <canvas id="healthChart"></canvas>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== Drone Analytics Report ===== -->
+<section class="drone-report">
+  <h2>📡 Live Drone Analytics Report</h2>
+
+  <div class="report-card">
+    <pre id="droneData"></pre>
+  </div>
+
+  <button class="btn-refresh" onclick="loadDroneData()">Refresh Data</button>
+</section>
+
+
+  <!-- Weather Forecast -->
+  <section id="weather" class="weather">
+    <h2>🌦 Weather Forecast</h2>
+    <div id="weatherContainer" class="weather-card">
+      <p>Loading weather data...</p>
+    </div>
+  </section>
+
+  <!-- AI Assistant Section -->
+  <section id="assistant" class="assistant">
+    <h2>AI Text & Voice Assistant</h2>
+    <iframe src="assistant.html" title="AI Assistant" class="assistant-frame"></iframe>
+  </section>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <p>© 2025 KishanVridhi | Empowering Farmers with Smart Agriculture 🌾</p>
+  </footer>
+
+  <!-- Scripts -->
+  <script>
+    // === Chart.js Dummy Data ===
+    const ctx1 = document.getElementById('soilChart');
+    new Chart(ctx1, {
+      type: 'bar',
+      data: {
+        labels: ['Nitrogen', 'Phosphorus', 'Potassium'],
+        datasets: [{
+          label: 'Soil Nutrient Levels',
+          data: [70, 55, 80],
+          borderWidth: 1
+        }]
+      }
+    });
+
+    const ctx2 = document.getElementById('waterChart');
+    new Chart(ctx2, {
+      type: 'line',
+      data: {
+        labels: ['Mon', 'Tue', 'Wed', 'Thu', 'Fri'],
+        datasets: [{
+          label: 'Water Usage (Litres)',
+          data: [120, 100, 140, 110, 90],
+          borderWidth: 2
+        }]
+      }
+    });
+
+    const ctx3 = document.getElementById('healthChart');
+    new Chart(ctx3, {
+      type: 'doughnut',
+      data: {
+        labels: ['Healthy', 'Diseased', 'Pest Affected'],
+        datasets: [{
+          data: [75, 15, 10]
+        }]
+      }
+    });
+
+    // === Weather Forecast (OpenWeatherMap API) ===
+    const apiKey = "YOUR_API_KEY";
+    const city = "Jodhpur";
+    fetch(`https://api.openweathermap.org/data/2.5/weather?q=${city}&appid=${apiKey}&units=metric`)
+      .then(response => response.json())
+      .then(data => {
+        document.getElementById("weatherContainer").innerHTML = `
+          <h3>${data.name}</h3>
+          <p>Temperature: ${data.main.temp} °C</p>
+          <p>Humidity: ${data.main.humidity}%</p>
+          <p>Wind: ${data.wind.speed} m/s</p>
+          <p>Condition: ${data.weather[0].description}</p>
+        `;
+      })
+      .catch(err => {
+        document.getElementById("weatherContainer").innerHTML = `<p>Unable to load weather data.</p>`;
+      });
+function loadDroneData() {
+  const droneReport = {
+    "drone_id": "DRN-AGRO-001",
+    "timestamp": "2025-11-02T15:25:00Z",
+    "field_location": {
+      "latitude": 25.3176,
+      "longitude": 82.9739,
+      "village": "Rajpur",
+      "district": "Varanasi",
+      "state": "Uttar Pradesh"
+    },
+    "detected_issue": "Pest Infestation - Fall Armyworm",
+    "confidence_level": "96.4%",
+    "analytics": {
+      "affected_area_percentage": "32%",
+      "severity_index": 8.4,
+      "growth_stage_impact": "Vegetative Phase",
+      "yield_loss_estimate": "15-20%",
+      "pattern": "High density near southern boundary, spreading northwards"
+    },
+    "sensor_data_summary": {
+      "NDVI_index": 0.42,
+      "moisture_level": "Moderate",
+      "temperature": "31°C",
+      "humidity": "64%"
+    },
+    "AI_recommendations": {
+      "priority_level": "High",
+      "action_steps": [
+        "Apply Bacillus thuringiensis or Spinosad-based biopesticide within 24 hours",
+        "Increase soil moisture slightly to discourage larval activity",
+        "Monitor again in 48 hours using same drone flight path"
+      ],
+      "preventive_measures": [
+        "Maintain 3–5% nitrogen balance to avoid pest attraction",
+        "Deploy pheromone traps at corners of field"
+      ]
+    },
+    "visualization_data": {
+      "heatmap_url": "https://mock-drone-ai.com/varanasi/heatmap-fallarmyworm.png",
+      "field_snapshot": "https://mock-drone-ai.com/varanasi/drone-capture-001.jpg"
+    }
+  };
+
+  document.getElementById("droneData").textContent = JSON.stringify(droneReport, null, 2);
+}
+
+// Auto-load when page opens
+window.onload = loadDroneData;
+</script>
+</body>
+</html>

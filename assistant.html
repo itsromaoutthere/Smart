@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>KishanVridhi | Smart Farming Platform</title>
+  <link rel="stylesheet" href="css/style.css" />
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap" rel="stylesheet">
+  <script src="https://kit.fontawesome.com/5a4b9c5f67.js" crossorigin="anonymous"></script>
+</head>
+
+<body>
+  <!-- Navbar -->
+<header class="navbar">
+  <div class="logo"><span class="highlight">Kishan</span>Vridhi</div>
+  
+  <nav class="nav-links">
+    <a href="index.html">About</a>
+    <a href="#features">Features</a>
+    <a href="#contact">Contact</a>
+  </nav>
+
+  <button id="langBtn" class="lang-toggle">हिन्दी</button>
+</header>
+
+  <!-- Main Container -->
+  <main class="assistant-container">
+    
+    <!-- Chat Section -->
+    <section class="chat-box">
+      <h2 id="assistantTitle">AI Smart Assistant</h2>
+      <div id="chatArea" class="chat-area">
+        <div class="bot-msg">👋 Hello! How can I help you with your farming today?</div>
+      </div>
+
+      <div class="chat-input">
+        <input type="text" id="userInput" placeholder="Type your question..." />
+        <button id="voiceBtn"><i class="fa-solid fa-microphone">🎤</i></button>
+        <button id="sendBtn"><i class="fa-solid fa-paper-plane">Send</i></button>
+      </div>
+    </section>
+
+    <!-- Weather Section -->
+    <section class="weather-box">
+      <h2 id="weatherTitle">Weather Forecast</h2>
+      <div class="weather-info" id="weatherInfo">
+        <p>Enter your location to see the weather:</p>
+        <input type="text" id="locationInput" placeholder="Enter city name" />
+        <button id="getWeatherBtn">Get Weather</button>
+
+        <div id="weatherResult"></div>
+      </div>
+    </section>
+  </main>
+
+  <script src="assistant.js">
+    const chatBox = document.getElementById("chatBox");
+    const userInput = document.getElementById("userInput");
+
+    async function sendMessage() {
+      const message = userInput.value.trim();
+      if (!message) return;
+
+      // Show user message
+      chatBox.innerHTML += `<div class="user-msg">${message}</div>`;
+      userInput.value = "";
+
+      const res = await fetch("http://127.0.0.1:5000/chat", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ message })
+      });
+
+      const data = await res.json();
+      chatBox.innerHTML += `<div class="bot-msg">${data.reply}</div>`;
+      chatBox.scrollTop = chatBox.scrollHeight;
+
+      // Optional voice output
+      const speech = new SpeechSynthesisUtterance(data.reply);
+      speech.lang = "en-IN";
+      window.speechSynthesis.speak(speech);
+    }
+
+    document.getElementById("sendBtn").onclick = sendMessage;
+
+    // 🎤 Voice input
+    document.getElementById("voiceBtn").onclick = () => {
+      const recognition = new (window.SpeechRecognition || window.webkitSpeechRecognition)();
+      recognition.lang = "en-IN";
+      recognition.start();
+
+      recognition.onresult = (event) => {
+        const transcript = event.results[0][0].transcript;
+        userInput.value = transcript;
+        sendMessage();
+      };
+    };
+  </script>
+</body>
+</html>

@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>KishanVridhi | Smart Farming Platform</title>
+  <link rel="stylesheet" href="css/style.css" />
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap" rel="stylesheet">
+  <script src="https://kit.fontawesome.com/5a4b9c5f67.js" crossorigin="anonymous"></script>
+</head>
+
+<body>
+  <!-- Navbar -->
+<header class="navbar">
+  <div href="index.html" class="logo"><span class="highlight">Kishan</span>Vridhi</div>
+  
+  <nav class="nav-links">
+    <a href="#about">About</a>
+    <a href="assistant.html">Ask Questions</a>
+    <a href="#contact">Contact</a>
+  </nav>
+
+  <button id="langBtn" class="lang-toggle">हिन्दी</button>
+</header>
+
+  <!-- Hero Section -->
+
+  <section class="hero">
+  <div class="overlay"></div>
+  <img src="images/hero_banner.png" alt="Farming Background" class="hero-bg-image">
+
+  <div class="hero-content">
+    <h1 id="mainHeading">Empowering Farmers with <span class="highlight">Smart Agriculture</span></h1>
+    <p id="tagline">Data-driven insights for soil, weather, and crop management.</p>
+
+    <div class="cta-box">
+      <h2 id="question">Do you want to opt for our services?</h2>
+      <div class="cta-buttons">
+        <button id="yesBtn" class="btn primary">Get Started</button>
+        <button id="noBtn" class="btn secondary">No</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+
+  <!-- About Section -->
+ <section id="about" class="about">
+  <div class="about-text">
+    <h2>Why Choose <span class="highlight">KishanVridhi</span>?</h2>
+    <h3>Bringing Intelligence to Indian Agriculture</h3>
+    <p>
+      KishanVridhi is India’s next-generation <strong>smart farming platform</strong> designed to bridge the gap between 
+      traditional agriculture and digital innovation. By integrating <strong>AI, IoT sensors, drones, and weather intelligence</strong>, 
+      we empower farmers to make data-driven decisions for every stage of cultivation — from soil preparation to harvest.
+    </p>
+    <p>
+      Our platform delivers <strong>real-time soil insights</strong>, <strong>localized weather alerts</strong>, and 
+      <strong>crop recommendations</strong> based on scientific and regional data. Whether you are a smallholder or a commercial grower, 
+      KishanVridhi enables you to <strong>maximize yield, reduce costs, and protect the environment</strong>.
+    </p>
+    <ul class="about-list">
+      <li><i class="fa-solid fa-leaf"></i> AI-driven crop advisory & soil analysis</li>
+      <li><i class="fa-solid fa-cloud-sun"></i> Real-time weather forecasts and pest alerts</li>
+      <li><i class="fa-solid fa-drone"></i> Smart drone & sensor-based farm monitoring</li>
+      <li><i class="fa-solid fa-hand-holding-seedling"></i> Sustainable and water-efficient practices</li>
+    </ul>
+    <button class="btn primary">Learn More</button>
+  </div>
+
+  <div class="about-image">
+    <img src="images/farmer_using_technology.png" alt="Farmer using technology">
+  </div>
+</section>
+
+
+  <!-- Features Section -->
+  <section id="features" class="features">
+    <h2>Our Smart Features</h2>
+    <div class="feature-grid">
+      <div class="feature-card">
+        <i class="fa-solid fa-seedling"></i>
+        <h3>Soil & Crop Insights</h3>
+        <p>Monitor soil nutrition, crop health, and get personalized recommendations.</p>
+      </div>
+      <div class="feature-card">
+        <i class="fa-solid fa-drone"></i>
+        <h3>Drone & Sensor Monitoring</h3>
+        <p>Visualize live field data using advanced aerial imagery.</p>
+      </div>
+      <div class="feature-card">
+        <i class="fa-solid fa-cloud-sun"></i>
+        <h3>Weather Forecast</h3>
+        <p>Plan ahead with hyper-local, accurate weather predictions.</p>
+      </div>
+      <div class="feature-card">
+        <i class="fa-solid fa-robot"></i>
+        <h3>AI Assistant</h3>
+        <p>Ask your farming queries in Hindi or English and get instant help.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Contact Section -->
+  <section id="contact" class="contact">
+    <h2>Contact Us</h2>
+    <p>Partner with us or request a demo for your region.</p>
+    <a href="mailto:support@kishanvridhi.in" class="btn contact-btn">Get in Touch</a>
+  </section>
+
+  <!-- Footer -->
+  <!-- Footer -->
+<footer>
+  <div class="footer-container">
+    <div class="footer-about">
+      <h3>KishanVridhi</h3>
+      <p>Empowering Indian farmers through technology-driven smart agriculture solutions for a sustainable future.</p>
+    </div>
+
+    <div class="footer-links">
+      <h4>Quick Links</h4>
+      <ul>
+        <li><a href="#about">About Us</a></li>
+        <li><a href="assistant.html">Ask Questions</a></li>
+        <li><a href="#contact">Contact</a></li>
+        <li><a href="#">Privacy Policy</a></li>
+      </ul>
+    </div>
+
+    <div class="footer-contact">
+      <h4>Contact</h4>
+      <p><i class="fa-solid fa-envelope"></i> support@kishanvridhi.in</p>
+      <p><i class="fa-solid fa-phone"></i> +91 98765 43210</p>
+      <div class="social-icons">
+        <a href="#"><i class="fa-brands fa-facebook"></i></a>
+        <a href="#"><i class="fa-brands fa-x-twitter"></i></a>
+        <a href="#"><i class="fa-brands fa-linkedin"></i></a>
+        <a href="#"><i class="fa-brands fa-instagram"></i></a>
+      </div>
+    </div>
+  </div>
+
+  <div class="footer-bottom">
+    <p>© 2025 KishanVridhi | All Rights Reserved</p>
+  </div>
+</footer>
+
+
+  <script>
+    let lang = "en";
+    const content = {
+      en: {
+        mainHeading: "Empowering Farmers with Smart Agriculture",
+        tagline: "Sustainable, data-driven insights for better yields and better lives.",
+        yes: "Get Started",
+        no: "Learn More"
+      },
+      hi: {
+        mainHeading: "स्मार्ट कृषि के साथ किसानों को सशक्त बनाना",
+        tagline: "सतत, डेटा-आधारित समाधान बेहतर उपज और बेहतर जीवन के लिए।",
+        yes: "शुरू करें",
+        no: "नहीं"
+      }
+    };
+
+    document.getElementById("langBtn").addEventListener("click", () => {
+      lang = lang === "en" ? "hi" : "en";
+      const c = content[lang];
+      document.getElementById("langBtn").innerText = lang === "en" ? "हिन्दी" : "English";
+      document.getElementById("mainHeading").innerText = c.mainHeading;
+      document.getElementById("tagline").innerText = c.tagline;
+      document.getElementById("yesBtn").innerText = c.yes;
+      document.getElementById("noBtn").innerText = c.no;
+    });
+
+    document.getElementById("yesBtn").onclick = () => window.location.href = "dashboard.html";
+    document.getElementById("noBtn").onclick = () => window.location.href = "#about";
+   
+  document.getElementById("yesBtn").addEventListener("click", () => {
+    window.location.href = "dashboard.html";
+  });
+
+  document.getElementById("noBtn").addEventListener("click", () => {
+    window.location.href = "assistant.html";
+  });
+
+  </script>
+</body>
+</html>
